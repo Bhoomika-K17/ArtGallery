@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Studio Gallery | Artworks for Sale</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Studio Art Gallery</h1>
+        <p>Original paintings, sketches, and limited digital prints</p>
+        <div class="filters">
+            <button class="filter-btn active" onclick="filterArt('All', this)">All</button>
+            <button class="filter-btn" onclick="filterArt('Painting', this)">Paintings</button>
+            <button class="filter-btn" onclick="filterArt('Digital', this)">Digital</button>
+            <button class="filter-btn" onclick="filterArt('Sketch', this)">Sketches</button>
+        </div>
+    </header>
+
+    <main>
+        <div class="gallery-grid" id="gallery"></div>
+    </main>
+
+    <!-- Inquiry Modal -->
+    <div id="inquiryModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h2 id="modalTitle">Inquire About Artwork</h2>
+            <form id="inquiryForm">
+                <input type="hidden" id="artTitleInput">
+                <label>Your Name</label>
+                <input type="text" id="buyerName" required placeholder="e.g. Aarav Sharma">
+                
+                <label>Email or WhatsApp Number</label>
+                <input type="text" id="buyerContact" required placeholder="e.g. +91 98765 43210">
+                
+                <label>Message</label>
+                <textarea id="buyerMessage" rows="3" placeholder="Ask about framing, shipping, or payment..."></textarea>
+                
+                <button type="submit" class="btn primary">Send Inquiry</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        let allArtworks = [];
+
+        // Fetch artworks from Java backend on page load
+        fetch('/api/artworks')
+            .then(res => res.json())
+            .then(data => {
+                allArtworks = data;
+                renderGallery(allArtworks);
+            });
+
+        function renderGallery(items) {
+            const container = document.getElementById('gallery');
+            container.innerHTML = '';
+
+            items.forEach(art => {
+                const badge = art.sold 
+                    ? `<span class="badge sold">Sold</span>` 
+                    : `<span class="badge available">Available</span>`;
+
+                const actionBtn = art.sold
+                    ? `<button class="btn disabled" disabled>Sold Out</button>`
+                    : `<button class="btn primary" onclick="openModal('${art.title}', '${art.price}')">Buy / Inquire</button>`;
+
+                container.innerHTML += `
+                    <div class="card">
+                        <div class="img-wrapper">
+                            ${badge}
+                            <img src="${art.image}" alt="${art.title}" 
+                                 onerror="this.src='https://placehold.co{encodeURIComponent(art.title)}'">
+                        </div>
+                        <div class="card-body">
+                            <span class="category">${art.category} • ${art.size}</span>
+                            <h3>${art.title}</h3>
+                            <p class="price">${art.price}</p>
+                            ${actionBtn}
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function filterArt(category, btn) {
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            if (category === 'All') {
+                renderGallery(allArtworks);
+            } else {
+                renderGallery(allArtworks.filter(a => a.category === category));
+            }
+        }
+
+        // Modal Logic
+        function openModal(title, price) {
+            document.getElementById('modalTitle').innerText = `${title} (${price})`;
+            document.getElementById('artTitleInput').value = title;
+            document.getElementById('inquiryModal').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('inquiryModal').style.display = 'none';
+        }
+
+        // Send inquiry to Java backend
+        document.getElementById('inquiryForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const payload = {
+                artwork: document.getElementById('artTitleInput').value,
+                name: document.getElementById('buyerName').value,
+                contact: document.getElementById('buyerContact').value,
+                message: document.getElementById('buyerMessage').value
+            };
+
+            fetch('/api/inquire', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            })
+            .then(res => res.json())
+            .then(() => {
+                alert('Thank you! Your inquiry has been sent to the artist.');
+                document.getElementById('inquiryForm').reset();
+                closeModal();
+            });
+        });
+    </script>
+</body>
+</html>
