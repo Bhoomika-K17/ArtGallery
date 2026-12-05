@@ -20,7 +20,7 @@ public class ArtServer {
              String price; 
              String image;
             boolean sold;
-                    Artwork(int id, String title, String category, String size, String price, String image, boolean sold) {
+            Artwork(int id, String title, String category, String size, String price, String image, boolean sold) {
             this.id = id;
             this.title = title;
             this.category = category;
