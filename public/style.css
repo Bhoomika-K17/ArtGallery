@@ -38,21 +38,46 @@ main { max-width: 1100px; margin: 30px auto; padding: 0 20px; }
 .modal-content label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 4px; margin-top: 12px; }
 .modal-content input, .modal-content textarea { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 6px; font-family: inherit; }
 .modal-content button { margin-top: 18px; }
+.site-header {
+  background: #ffffff;
+  border-bottom: 1px solid #eee;
+}
+
+.header-top {
+  display: flex;
+  align-items: center;
+  justify-content: center;   /* use flex-start to align left */
+  padding: 14px 24px;
+}
 
 .brand {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 14px;
   text-decoration: none;
-  color: inherit;
+  color: #222;
 }
 
 .logo {
-  height: 48px;
-  width: auto;
+  height: 64px;
+  width: 64px;
+  border-radius: 50%;        /* hides the black corners */
+  object-fit: cover;
+  background: transparent;
 }
 
 .brand-name {
-  font-size: 1.5rem;
-  font-weight: 600;
+  font-size: 1.8rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.header-sub {
+  text-align: center;
+  padding: 0 24px 18px;
+}
+
+.header-sub p {
+  margin: 0 0 12px;
+  color: #666;
 }

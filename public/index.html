@@ -5,14 +5,31 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Srujana Sere | Art Gallery</title>
     <link rel="stylesheet" href="style.css">
-    <link rel="icon" type="image/png" href="images/logo.png">
+    <link rel="icon" type="image/png" href="images/logo1.png">
 </head>
 <body>
-
-    <header>
-        <!--<h1>Srujana Sere Art Gallery</h1>-->
+<header class="site-header">
+    <div class="header-top">
         <a class="brand" href="/">
-  <img src="images/logo.png" alt="Srujana Sere logo" class="logo">
+            <img src="images/logo1.png" alt="Srujana Sere logo" class="logo">
+            <span class="brand-name">Srujana Sere</span>
+        </a>
+    </div>
+
+    <div class="header-sub">
+        <p>Original paintings, sketches, and limited digital prints</p>
+        <div class="filters">
+            <button class="filter-btn active" onclick="filterArt('All', this)">All</button>
+            <button class="filter-btn" onclick="filterArt('Painting', this)">Paintings</button>
+            <button class="filter-btn" onclick="filterArt('Digital', this)">Digital</button>
+            <button class="filter-btn" onclick="filterArt('Sketch', this)">Sketches</button>
+        </div>
+    </div>
+</header>
+    <!--<header>
+        <h1>Srujana Sere Art Gallery</h1>
+        <a class="brand" href="/">
+  <img src="images/logo1.png" alt="Srujana Sere logo" class="logo">
   <span class="brand-name">Srujana Sere</span>
 </a>
         <p>Original paintings, sketches, and limited digital prints</p>
@@ -22,7 +39,7 @@
             <button class="filter-btn" onclick="filterArt('Digital', this)">Digital</button>
             <button class="filter-btn" onclick="filterArt('Sketch', this)">Sketches</button>
         </div>
-    </header>
+    </header>-->
 
     <main>
         <div class="gallery-grid" id="gallery"></div>
