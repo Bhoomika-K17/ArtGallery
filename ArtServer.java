@@ -56,7 +56,9 @@ public class ArtServer {
             new Artwork(4, "Crimson Horizon", "Painting", "30 x 40 in", "₹9,000", "images/art4.jpg", false)
         );
 
-        HttpServer server = HttpServer.create(new InetSocketAddress(8080), 0);
+        int port = System.getenv("PORT") != null ? Integer.parseInt(System.getenv("PORT")) : 8080;
+        HttpServer server = HttpServer.create(new InetSocketAddress(port), 0);
+        //HttpServer server = HttpServer.create(new InetSocketAddress(8080), 0);
 
         // 2. GET /api/artworks -> Returns all artworks as JSON
         server.createContext("/api/artworks", exchange -> {
@@ -96,7 +98,8 @@ public class ArtServer {
         });
 
         server.start();
-        System.out.println("Art Gallery Server running at: http://localhost:8080");
+        //System.out.println("Art Gallery Server running at: http://localhost:8080");
+        System.out.println("Art Gallery Server running on port " + port);
     }
 
     private static void sendResponse(com.sun.net.httpserver.HttpExchange exchange, int status, String contentType, byte[] data) throws IOException {
